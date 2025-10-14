@@ -1,41 +1,22 @@
-import { Directive, ElementRef, HostListener, Input, OnInit } from '@angular/core';
+import { Directive, ElementRef, OnInit, Input, Inject, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { incrementClick } from '../store/click.actions';
+import { addClick } from '../store/click.actions';
 
 @Directive({
-  selector: '[clickTracker]',
+  selector: '[appClickTracker]',
   standalone: true
 })
 export class ClickTrackerDirective implements OnInit {
-  @Input() trackingTag!: string;
 
-  constructor(
-    private elementRef: ElementRef,
-    private store: Store
-  ) { }
+  @Input() trackingTags: string = '';
 
-  ngOnInit(): void {
-    if (!this.trackingTag) {
-      console.warn('ClickTracker: trackingTag no definido');
-    }
-  }
+  private el = inject(ElementRef);
+  private store = inject(Store);
 
-  @HostListener('click', ['$event'])
-  onClick(event: Event): void {
-    if (this.trackingTag) {
-      console.log(`Click registrado en: ${this.trackingTag}`);
-      
-      this.store.dispatch(incrementClick({ tag: this.trackingTag }));
-      
-      this.elementRef.nativeElement.style.transform = 'scale(0.95)';
-      setTimeout(() => {
-        this.elementRef.nativeElement.style.transform = 'scale(1)';
-      }, 150);
-    }
-  }
-
-  @HostListener('mouseenter')
-  onMouseEnter(): void {
-    this.elementRef.nativeElement.style.cursor = 'pointer';
+  ngOnInit() {
+    this.el.nativeElement.addEventListener('click', () => {
+      console.log('Click tracked with tags:', this.trackingTags);
+      this.store.dispatch(addClick({ tags: this.trackingTags }));
+    });
   }
 }

@@ -1,20 +1,19 @@
 <div class="map-container">
-  <div class="map-placeholder">
-    <h3>Mapa Interactivo</h3>
-    <p>Mapbox se cargaría aquí con un marker interactivo</p>
-    
-    <div class="marker-container">
-      <div 
-        *ngFor="let marker of markers" 
-        class="marker" 
-        clickTracker 
-        trackingTag="map-marker"
-        (click)="onMarkerClick(marker)"
-      >
-        📍 Marker
-      </div>
-    </div>
-    
-    <p><small>Nota: Para usar mapbox real, necesitas un token de acceso válido</small></p>
+  <div class="map-frame">
+    <mgl-map [style]="'mapbox://styles/mapbox/streets-v12'" [zoom]="[9]" [center]="center" (click)="onMapClick($event)">
+      <mgl-marker [lngLat]="markerPosition" (markerClick)="onMarkerClick()">
+        <div class="marker" appClickTracker [attr.tracking-tags]="'map-marker-central'" style="cursor: pointer;">
+          📍
+        </div>
+      </mgl-marker>
+
+      <mgl-popup [lngLat]="markerPosition" [closeOnClick]="true" *ngIf="showPopup" (close)="showPopup = false">
+        <div class="popup-content">
+          <h3>¡Marker Interactivo!</h3>
+          <p>{{ popupText }}</p>
+          <small>Coordenadas: {{ markerPosition[0] | number:'1.2-2' }}, {{ markerPosition[1] | number:'1.2-2' }}</small>
+        </div>
+      </mgl-popup>
+    </mgl-map>
   </div>
 </div>
