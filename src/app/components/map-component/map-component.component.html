@@ -1,0 +1,20 @@
+<div class="map-container">
+  <div class="map-placeholder">
+    <h3>Mapa Interactivo</h3>
+    <p>Mapbox se cargaría aquí con un marker interactivo</p>
+    
+    <div class="marker-container">
+      <div 
+        *ngFor="let marker of markers" 
+        class="marker" 
+        clickTracker 
+        trackingTag="map-marker"
+        (click)="onMarkerClick(marker)"
+      >
+        📍 Marker
+      </div>
+    </div>
+    
+    <p><small>Nota: Para usar mapbox real, necesitas un token de acceso válido</small></p>
+  </div>
+</div>

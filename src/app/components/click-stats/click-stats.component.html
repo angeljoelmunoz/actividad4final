@@ -1,0 +1,26 @@
+'EOF'
+<div class="stats-container" clickTracker trackingTag="stats-container">
+  <h3>Estadísticas de Clicks</h3>
+  
+  <div class="stats-grid">
+    <div class="stat-item total-clicks">
+      <strong>Total de Clicks:</strong>
+      <span class="stat-value">0</span>
+    </div>
+
+    <div class="no-data">
+      <p>Los clicks se mostrarán aquí cuando implementemos NgRx</p>
+      <p>¡Por ahora puedes hacer click en los otros elementos!</p>
+    </div>
+  </div>
+
+  <button
+    class="reset-btn"
+    clickTracker
+    trackingTag="reset-button"
+    (click)="onResetClick()"
+  >
+    Reiniciar Contadores
+  </button>
+</div>
+EOF

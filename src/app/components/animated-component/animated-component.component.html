@@ -1,0 +1,43 @@
+<div class="animated-container">
+  <div 
+    class="animated-box"
+    [@colorAnimation]="animationState"
+    clickTracker 
+    trackingTag="animated-box"
+    (click)="toggleAnimation()"
+  >
+    <p>¡Haz click para animar!</p>
+    <small>Estado: {{ animationState }}</small>
+  </div>
+
+  <button 
+    class="toggle-btn"
+    clickTracker 
+    trackingTag="toggle-button"
+    (click)="toggleContent()"
+  >
+    {{ showContent ? 'Ocultar' : 'Mostrar' }} Contenido
+  </button>
+
+  <div *ngIf="showContent" @fadeInOut class="content">
+    <h3>Contenido Animado</h3>
+    <p>Este contenido aparece y desaparece con animación fade</p>
+    <ul>
+      <li>Animación de entrada: fade in</li>
+      <li>Animación de salida: fade out</li>
+      <li>Duración: 0.5 segundos</li>
+    </ul>
+  </div>
+
+  <div class="animation-info">
+    <h4>Animaciones implementadas:</h4>
+    <div class="info-grid">
+      <div class="info-item">
+        <strong>colorAnimation:</strong> Cambia color y escala
+      </div>
+      <div class="info-item">
+        <strong>fadeInOut:</strong> Aparece/desaparece suavemente
+      </div>
+    </div>
+  </div>
+</div>
